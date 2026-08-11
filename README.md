@@ -1,62 +1,92 @@
- 💼 AI Career Copilot
+# 💼 AI Career Copilot
 
-An NLP-powered resume analysis and job matching application that evaluates how well a candidate's resume matches a job description.
+I built **AI Career Copilot** around a problem I kept coming back to while working on resumes: *how do you quickly figure out whether your resume actually matches a job description?*
 
- 🚀 Features
+The app lets you upload a resume and paste a job description. It then calculates a match score, shows which skills overlap, points out missing skills, and keeps a history of previous analyses.
 
-- 📄 PDF resume text extraction
-- 🧠 NLP-based resume/job matching
-- 📊 TF-IDF vectorization
-- 🔍 Cosine similarity scoring
-- ✅ Matched skill identification
-- ⚠️ Missing skill identification
-- 🗄️ SQLite database for analysis history
-- 🌐 Streamlit web interface
+I also added an OpenAI API layer to turn that analysis into more practical career recommendations.
 
- 🏗️ Architecture
+## What it does
 
-Resume PDF
-     ↓
-PDF Text Extraction
-     ↓
-TF-IDF Vectorization
-     ↓
-Cosine Similarity
-     ↓
-Match Score + Skill Gap
-     ↓
-SQLite Database
-     ↓
-Streamlit Dashboard
+ 📄 Reads text from PDF resumes
+ 🧠 Uses **TF-IDF + cosine similarity** to compare resumes with job descriptions
+ 🎯 Finds matched and missing skills
+ 📊 Calculates a resume match score
+ 🤖 Generates career recommendations through the OpenAI API
+ 🗄️ Saves analysis history with SQLite
+ 🌐 Runs through a simple Streamlit interface
 
- 🛠️ Tech Stack
-
-- Python
-- Scikit-learn
-- NLTK
-- Pandas
-- PyPDF
-- SQLite
-- Streamlit
-
- 📁 Project Structure
+## How it works
 
 ```text
-AI-career-copilot/
-│
-├── app/
-│   └── app.py
-│
-├── data/
-│   └── resume.pdf
-│
-├── notebooks/
-│   └── 01_data_exploration.ipynb
-│
-├── src/
-│   └── database.py
-│
-├── tests/
-│
-├── requirements.txt
-└── README.md
+Resume + Job Description
+          ↓
+    Extract Resume Text
+          ↓
+       TF-IDF
+          ↓
+  Cosine Similarity
+          ↓
+      Match Score
+          ↓
+    Skill Gap Analysis
+          ↓
+  AI Recommendations
+```
+
+The actual matching happens locally using the ML pipeline. The OpenAI API is used on top of those results to provide additional recommendations.
+
+## Tech Stack
+
+* **Python**
+* **Scikit-learn** — TF-IDF and cosine similarity
+* **PyPDF** — PDF text extraction
+* **Streamlit** — application interface
+* **SQLite** — analysis history
+* **OpenAI API** — career recommendations
+* **Git & GitHub**
+
+## Run it locally
+
+Clone the repository:
+
+```bash
+git clone YOUR_GITHUB_REPOSITORY_URL
+cd AI-Career-Copilot
+```
+
+Create and activate a virtual environment:
+
+```bash
+python -m venv .venv
+```
+
+On Windows:
+
+```powershell
+.venv\Scripts\Activate.ps1
+```
+
+Install the dependencies:
+
+```bash
+pip install -r requirements.txt
+```
+
+Create a `.env` file in the project root and add your API key:
+
+```text
+OPENAI_API_KEY=your_api_key_here
+```
+
+Then start the app:
+
+```bash
+streamlit run app/app.py
+```
+
+## A small note about the API
+
+The OpenAI API is an optional recommendation layer. The core resume matching and skill-gap analysis don't depend on it, so the application can still perform its main job if the API is unavailable.
+
+The API key is kept in `.env` and excluded from Git using `.gitignore`.
